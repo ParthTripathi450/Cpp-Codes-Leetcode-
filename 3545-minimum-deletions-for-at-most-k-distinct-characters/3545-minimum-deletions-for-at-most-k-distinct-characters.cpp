@@ -1,11 +1,19 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        array<int, 26> counts{};
-        for (char c : s)
-            counts[c - 'a']++;
+        vector<int> freq(26, 0);
+        for (char ch : s) freq[ch - 'a']++;
 
-        ranges::sort(counts, greater());
-        return accumulate(counts.begin() + k, counts.end(), 0);
+        vector<int> f;
+        for (int x : freq)
+            if (x > 0) f.push_back(x);
+
+        sort(f.begin(), f.end());
+
+        int remove = max(0, (int)f.size() - k);
+        int ans = 0;
+        for (int i = 0; i < remove; i++) ans += f[i];
+
+        return ans;
     }
 };
